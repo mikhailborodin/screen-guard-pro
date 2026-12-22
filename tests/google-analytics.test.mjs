@@ -39,16 +39,16 @@ test("checkout waits for GA processing but releases payment on timeout, missing 
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const api = {};
-  let timer;
+  let timer, delay;
   const window = {
     setTimeout(fn, ms) {
-      assert.equal(ms, 1500);
+      delay = ms;
       timer = fn;
       return 1;
     },
     clearTimeout() { timer = undefined; },
   };
-  runInNewContext(outputText, { window, exports: api, require: () => ({}) });
+  runInNewContext(outputText, { URL, window, exports: api, require: () => ({}) });
   const start = () => api.trackBeginCheckout({ billingInterval: "month", paywallFeature: "smart-auto-blur" });
   await start();
   assert.equal(timer, undefined);
@@ -73,8 +73,37 @@ test("checkout waits for GA processing but releases payment on timeout, missing 
   assert.equal(timer, undefined);
 
   const stalled = start();
+  assert.equal(delay, 1500);
   timer();
   await stalled;
   calls[1][2].event_callback();
   assert.equal(calls.length, 2);
+
+  let notify;
+  let disconnected = false;
+  window.PerformanceObserver = class {
+    static supportedEntryTypes = ["resource"];
+    constructor(callback) { notify = callback; }
+    observe() {}
+    disconnect() { disconnected = true; }
+  };
+  const tracked = start();
+  calls[2][2].event_callback();
+  assert.equal(delay, 5500);
+  const collect = (event) => notify({
+    getEntries: () => [{ name: `https://analytics.google.com/g/collect?tid=${measurementId}&en=${event}` }],
+  });
+  collect("page_view");
+  assert.equal(disconnected, false);
+  collect("begin_checkout");
+  await tracked;
+  assert.equal(disconnected, true);
+  assert.equal(timer, undefined);
+
+  disconnected = false;
+  const missingRequest = start();
+  calls[3][2].event_callback();
+  timer();
+  await missingRequest;
+  assert.equal(disconnected, true);
 });
