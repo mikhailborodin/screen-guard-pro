@@ -16,3 +16,17 @@ test("index.html includes the Google Analytics tag", async () => {
   assert.match(html, /window\.gtag = function gtag\(\)/);
   assert.match(html, new RegExp(`gtag\\('config', '${measurementId}'\\);`));
 });
+
+test("paywall and payment-success wire GA4 begin_checkout and purchase events", async () => {
+  const [analytics, paywall, success] = await Promise.all([
+    readFile(new URL("../src/lib/analytics.ts", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/Paywall.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/PaymentSuccess.tsx", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(analytics, /"begin_checkout"/);
+  assert.match(analytics, /"purchase"/);
+  assert.match(analytics, /currency:\s*"USD"/);
+  assert.match(paywall, /trackBeginCheckout\(/);
+  assert.match(success, /trackPurchase\(/);
+});

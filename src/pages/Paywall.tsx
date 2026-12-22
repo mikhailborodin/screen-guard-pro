@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ALLOWED_PAYWALL_FEATURES, getWebAttribution, trackWebEvent } from "@/data/webTelemetry.mjs";
+import { trackBeginCheckout } from "@/lib/analytics";
 import { type BillingInterval, createCheckoutSession } from "@/lib/billing";
 
 const benefits = [
@@ -72,6 +73,7 @@ const Paywall = () => {
 
     try {
       const attr = getWebAttribution();
+      trackBeginCheckout({ billingInterval, paywallFeature });
       trackWebEvent("checkout_started", {
         billing_interval: billingInterval,
         feature: paywallFeature,

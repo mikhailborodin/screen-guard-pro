@@ -60,8 +60,8 @@ export const upgradeSeoPages = [
   {
     path: '/use-cases/developers-api-keys/', group: 'Use cases', eyebrow: 'Developers & API keys',
     title: 'Hide API keys during screen sharing and coding streams',
-    seoTitle: 'Hide API Keys on Coding Streams | Screen Privacy Blur',
-    description: 'Use local masks and manual blur to protect visible tokens, .env secrets, and AWS or GitHub keys in browser dashboards.',
+    seoTitle: 'Hide API Keys & .env Secrets on Screen Share | Screen Privacy Blur',
+    description: 'Automatically blur or mask API keys, .env tokens, AWS and GitHub secrets in Chrome during live demos, screen sharing, and coding streams. Free manual blur + local masks.',
     sections: [
       {title: 'Protect browser-visible secrets', body: 'Before sharing, open the console, repository page, or browser-based editor. Use Smart Auto Blur Pro API key masks and custom rules for the secret formats your team uses.'},
       {title: 'Cover the fields that patterns miss', body: 'Select an exact DOM element or draw a manual overlay for custom token fields and browser-visible .env text. The Chrome extension cannot protect a native terminal or desktop editor; use the macOS app’s manual overlays for those windows.'},

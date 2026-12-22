@@ -15,7 +15,7 @@ import { initializeWebTelemetry } from "../src/data/webTelemetry.mjs";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(root, "dist");
 const measurementId = "G-PE695ZZE0F";
-const contentUpdatedAt = "2026-10-21";
+const contentUpdatedAt = "2026-12-16";
 const localizedPublicPaths = nonDefaultLocales.flatMap((l) => [
   localizedPath("/", l.code),
   localizedPath("/welcome/", l.code),
@@ -244,8 +244,8 @@ const homeSeoMetaByLocale = {
     description: "Protege correos, teléfonos, claves API y saldos en Zoom, Meet, Teams और Loom. Desenfoque manual gratis, máscaras locales y reemplazo de datos.".replace("और", "y"),
   },
   "pt-br": {
-    title: "Desfoque ou substitua dados sensíveis | Screen Privacy Blur",
-    description: "Proteja e-mails, telefones, chaves de API e saldos no Zoom, Meet, Teams e Loom. Desfoque manual grátis, máscaras locais e dados fictícios em 1 clique.",
+    title: "Desfocar Tela no Chrome (Grátis) | Screen Privacy Blur",
+    description: "Desfoque e-mails, senhas, chaves de API e saldos ao compartilhar tela no Zoom, Meet, Teams e Loom. Extensão Chrome grátis + substituição de dados em 1 clique.",
   },
   fr: {
     title: "Floutez ou remplacez vos données | Screen Privacy Blur",
@@ -304,6 +304,7 @@ const productSchemaForLocale = (locale = "en", path = "/") => {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Screen Privacy Blur",
+    alternateName: ["PrivacyBlur", "Privacy Blur"],
     url: absoluteUrl(path),
     image: `${siteUrl}/social-preview.png`,
     inLanguage: meta.hreflang,

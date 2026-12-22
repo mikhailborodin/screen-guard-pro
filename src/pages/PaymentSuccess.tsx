@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ALLOWED_PAYWALL_FEATURES, trackWebEvent } from "@/data/webTelemetry.mjs";
+import { trackPurchase } from "@/lib/analytics";
 import { activateExtension, checkSubscriptionStatus } from "@/lib/billing";
 import { useLocation } from "react-router-dom";
 
@@ -57,8 +58,14 @@ const PaymentSuccess = () => {
       setIsLifetime(status.plan === "lifetime");
       if (!trackedSuccessRef.current) {
         trackedSuccessRef.current = true;
+        const plan = status.plan === "month" || status.plan === "year" || status.plan === "lifetime" ? status.plan : "year";
+        trackPurchase({
+          billingInterval: plan,
+          paywallFeature,
+          transactionId: sessionId,
+        });
         trackWebEvent("checkout_completed_view", {
-          billing_interval: status.plan ?? "year",
+          billing_interval: plan,
           feature: paywallFeature,
         });
       }

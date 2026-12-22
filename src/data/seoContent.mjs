@@ -284,9 +284,9 @@ export const seoPages = [
     group: "Alternatives",
     eyebrow: "Alternative",
     title: "Safe screen share alternative",
-    seoTitle: "Safe Presentation Alternative | Screen Privacy Blur",
+    seoTitle: "Safe Screen Share Alternative (Free Chrome Blur) | Screen Privacy Blur",
     description:
-      "A lightweight Chrome extension for practical local blur overlays before sharing a browser screen in a demo, call, or recording.",
+      "Looking for a Safe Screen Share alternative? Hide emails, chats, API keys, and balances locally in Chrome with free manual blur and 1-click Live Data Replacement.",
     sections: [
       {
         title: "Why choose Screen Privacy Blur",

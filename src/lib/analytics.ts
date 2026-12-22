@@ -1,4 +1,5 @@
 import { trackWebEvent } from "@/data/webTelemetry.mjs";
+import type { BillingInterval } from "@/lib/billing";
 
 type InstallTarget = "chrome" | "macos";
 export type InstallPlacement = "hero" | "navbar" | "pricing" | "comparison_table" | "footer" | "cta" | "mac_section" | "growth_page";
@@ -9,10 +10,16 @@ type InstallClickPayload = {
   targetUrl: string;
 };
 
+type CheckoutEventPayload = {
+  billingInterval: BillingInterval;
+  paywallFeature: string;
+  transactionId?: string;
+};
+
 type Gtag = (
   command: "event",
-  eventName: "install_chrome_click" | "download_macos_click",
-  params: Record<string, string>,
+  eventName: "install_chrome_click" | "download_macos_click" | "begin_checkout" | "purchase",
+  params: Record<string, unknown>,
 ) => void;
 
 declare global {
@@ -31,6 +38,12 @@ const platformByTarget: Record<InstallTarget, string> = {
   macos: "macos",
 };
 
+const planMetaByInterval: Record<BillingInterval, { id: string; name: string; price: number }> = {
+  month: { id: "pro_monthly", name: "Smart Auto Blur Pro (Monthly)", price: 5 },
+  year: { id: "pro_yearly", name: "Smart Auto Blur Pro (Yearly)", price: 48 },
+  lifetime: { id: "pro_lifetime", name: "Smart Auto Blur Pro (Lifetime)", price: 59 },
+};
+
 export const trackInstallClick = ({ target, placement, targetUrl }: InstallClickPayload) => {
   window.gtag?.("event", eventByTarget[target], {
     event_category: "install",
@@ -41,4 +54,43 @@ export const trackInstallClick = ({ target, placement, targetUrl }: InstallClick
     transport_type: "beacon",
   });
   trackWebEvent("install_cta_clicked", { target, placement });
+};
+
+export const trackBeginCheckout = ({ billingInterval, paywallFeature }: CheckoutEventPayload) => {
+  const plan = planMetaByInterval[billingInterval] ?? planMetaByInterval.year;
+  window.gtag?.("event", "begin_checkout", {
+    currency: "USD",
+    value: plan.price,
+    billing_interval: billingInterval,
+    paywall_feature: paywallFeature,
+    items: [
+      {
+        item_id: plan.id,
+        item_name: plan.name,
+        price: plan.price,
+        quantity: 1,
+      },
+    ],
+    transport_type: "beacon",
+  });
+};
+
+export const trackPurchase = ({ billingInterval, paywallFeature, transactionId }: CheckoutEventPayload) => {
+  const plan = planMetaByInterval[billingInterval] ?? planMetaByInterval.year;
+  window.gtag?.("event", "purchase", {
+    transaction_id: transactionId || `${plan.id}_${Date.now()}`,
+    currency: "USD",
+    value: plan.price,
+    billing_interval: billingInterval,
+    paywall_feature: paywallFeature,
+    items: [
+      {
+        item_id: plan.id,
+        item_name: plan.name,
+        price: plan.price,
+        quantity: 1,
+      },
+    ],
+    transport_type: "beacon",
+  });
 };
