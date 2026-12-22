@@ -18,7 +18,12 @@ const allowedEvents = new Set([
   "checkout_cancelled_view",
   "extension_uninstalled",
   "uninstall_feedback_submitted",
+  "cross_promo_viewed",
+  "cross_promo_clicked",
 ]);
+
+const allowedCrossPromoPlacements = new Set(["welcome_page", "uninstall_page"]);
+const promoSlugRe = /^[a-z0-9_-]{1,40}$/;
 
 const allowedFeatures = new Set([
   "smart-auto-blur",
@@ -165,7 +170,41 @@ Deno.serve(async (request) => {
   if (payload.placement !== undefined) {
     const placement = cleanString(payload.placement, 40);
     if (!placement) return reply(400, { error: "Invalid placement." });
+    if (
+      (event === "cross_promo_viewed" || event === "cross_promo_clicked") &&
+      !allowedCrossPromoPlacements.has(placement)
+    ) {
+      return reply(400, { error: "Invalid placement." });
+    }
     eventSpecific.placement = placement;
+  }
+  if (payload.source_product !== undefined) {
+    if (payload.source_product !== "screen_privacy_blur") {
+      return reply(400, { error: "Invalid source_product." });
+    }
+    eventSpecific.source_product = payload.source_product;
+  }
+  if (payload.target_product !== undefined) {
+    if (typeof payload.target_product !== "string" || !promoSlugRe.test(payload.target_product)) {
+      return reply(400, { error: "Invalid target_product." });
+    }
+    eventSpecific.target_product = payload.target_product;
+  }
+  if (payload.position !== undefined) {
+    if (
+      typeof payload.position !== "number" ||
+      !Number.isInteger(payload.position) ||
+      payload.position < 1 ||
+      payload.position > 50
+    ) {
+      return reply(400, { error: "Invalid position." });
+    }
+    eventSpecific.position = payload.position;
+  }
+  if (payload.variant !== undefined) {
+    const variant = cleanString(payload.variant, 40);
+    if (!variant) return reply(400, { error: "Invalid variant." });
+    eventSpecific.variant = variant;
   }
   if (payload.reason !== undefined) {
     if (typeof payload.reason !== "string" || !allowedReasons.has(payload.reason)) {

@@ -282,6 +282,26 @@ const en = {
     reinstallCta: 'Reinstall from Chrome Web Store',
     supportLink: 'Get help with a website or custom pattern →',
   },
+  crossPromo: {
+    welcome_page: {
+      heading: 'More tools from our team',
+      subtitle: "Discover other tools we've built to make your workday easier.",
+    },
+    uninstall_page: {
+      heading: 'You might also like',
+      subtitle: 'Explore other productivity tools from our team.',
+    },
+    calendlab: {
+      headline: 'Schedule meetings effortlessly',
+      description: 'Let people book time with you without the back-and-forth emails. Connect your calendars and automate meeting scheduling.',
+      cta: 'Explore CalendLab',
+    },
+    dicto: {
+      headline: 'Turn your voice into text',
+      description: 'Write emails, messages and documents faster with your voice. Spend less time typing and more time getting things done.',
+      cta: 'Explore Dicto.me',
+    },
+  },
 };
 export { en };
 
@@ -2979,6 +2999,329 @@ Object.assign(translations, {
   },
 });
 
+const crossPromoByLocale = {
+  de: {
+    welcome_page: {
+      heading: 'Weitere Tools von unserem Team',
+      subtitle: 'Entdecken Sie weitere Tools, die wir für einen produktiveren Arbeitsalltag entwickelt haben.',
+    },
+    uninstall_page: {
+      heading: 'Das könnte Ihnen auch gefallen',
+      subtitle: 'Entdecken Sie weitere Produktivitäts-Tools von unserem Team.',
+    },
+    calendlab: {
+      headline: 'Termine mühelos planen',
+      description: 'Lassen Sie Kontakte Termine ohne langes Hin und Her per E-Mail buchen. Verbinden Sie Ihre Kalender und automatisieren Sie die Terminplanung.',
+      cta: 'CalendLab entdecken',
+    },
+    dicto: {
+      headline: 'Sprache in Text verwandeln',
+      description: 'Schreiben Sie E-Mails, Nachrichten und Dokumente schneller mit Ihrer Stimme. Weniger tippen und mehr erledigen.',
+      cta: 'Dicto.me entdecken',
+    },
+  },
+  es: {
+    welcome_page: {
+      heading: 'Más herramientas de nuestro equipo',
+      subtitle: 'Descubre otras herramientas que hemos creado para facilitar tu jornada laboral.',
+    },
+    uninstall_page: {
+      heading: 'También te puede gustar',
+      subtitle: 'Explora otras herramientas de productividad de nuestro equipo.',
+    },
+    calendlab: {
+      headline: 'Programa reuniones sin esfuerzo',
+      description: 'Permite que reserven tiempo contigo sin cadenas interminables de correos. Conecta tus calendarios y automatiza la programación de reuniones.',
+      cta: 'Explorar CalendLab',
+    },
+    dicto: {
+      headline: 'Convierte tu voz en texto',
+      description: 'Escribe correos, mensajes y documentos más rápido con tu voz. Dedica menos tiempo a teclear y más a avanzar en tu trabajo.',
+      cta: 'Explorar Dicto.me',
+    },
+  },
+  'pt-br': {
+    welcome_page: {
+      heading: 'Mais ferramentas da nossa equipe',
+      subtitle: 'Conheça outras ferramentas que criamos para facilitar o seu dia de trabalho.',
+    },
+    uninstall_page: {
+      heading: 'Você também pode gostar',
+      subtitle: 'Explore outras ferramentas de produtividade da nossa equipe.',
+    },
+    calendlab: {
+      headline: 'Agende reuniões sem esforço',
+      description: 'Permita que reservem horários com você sem trocas intermináveis de e-mails. Conecte seus calendários e automatize o agendamento.',
+      cta: 'Conhecer CalendLab',
+    },
+    dicto: {
+      headline: 'Transforme sua voz em texto',
+      description: 'Escreva e-mails, mensagens e documentos mais rápido com a sua voz. Gaste menos tempo digitando e mais tempo realizando.',
+      cta: 'Conhecer Dicto.me',
+    },
+  },
+  fr: {
+    welcome_page: {
+      heading: 'D’autres outils de notre équipe',
+      subtitle: 'Découvrez les autres outils que nous avons conçus pour simplifier votre journée de travail.',
+    },
+    uninstall_page: {
+      heading: 'Vous aimerez peut-être aussi',
+      subtitle: 'Découvrez d’autres outils de productivité créés par notre équipe.',
+    },
+    calendlab: {
+      headline: 'Planifiez vos réunions sans effort',
+      description: 'Laissez vos interlocuteurs réserver un créneau sans échanges d’e-mails interminables. Connectez vos calendriers et automatisez la prise de rendez-vous.',
+      cta: 'Découvrir CalendLab',
+    },
+    dicto: {
+      headline: 'Transformez votre voix en texte',
+      description: 'Rédigez vos e-mails, messages et documents plus vite à la voix. Passez moins de temps à taper et plus de temps à avancer.',
+      cta: 'Découvrir Dicto.me',
+    },
+  },
+  it: {
+    welcome_page: {
+      heading: 'Altri strumenti dal nostro team',
+      subtitle: 'Scopri gli altri strumenti che abbiamo creato per semplificare la tua giornata lavorativa.',
+    },
+    uninstall_page: {
+      heading: 'Potrebbe piacerti anche',
+      subtitle: 'Esplora altri strumenti di produttività creati dal nostro team.',
+    },
+    calendlab: {
+      headline: 'Pianifica riunioni senza sforzo',
+      description: 'Permetti alle persone di prenotare un orario con te senza infiniti scambi di email. Collega i tuoi calendari e automatizza la pianificazione.',
+      cta: 'Scopri CalendLab',
+    },
+    dicto: {
+      headline: 'Trasforma la tua voce in testo',
+      description: 'Scrivi email, messaggi e documenti più velocemente con la voce. Passa meno tempo a digitare e più tempo a concludere il tuo lavoro.',
+      cta: 'Scopri Dicto.me',
+    },
+  },
+  nl: {
+    welcome_page: {
+      heading: 'Meer tools van ons team',
+      subtitle: 'Ontdek andere tools die we hebben gebouwd om je werkdag makkelijker te maken.',
+    },
+    uninstall_page: {
+      heading: 'Dit vind je misschien ook handig',
+      subtitle: 'Ontdek andere productiviteitstools van ons team.',
+    },
+    calendlab: {
+      headline: 'Plan moeiteloos vergaderingen',
+      description: 'Laat anderen een tijdslot bij je boeken zonder heen-en-weer gemail. Koppel je agenda’s en automatiseer het plannen van afspraken.',
+      cta: 'Ontdek CalendLab',
+    },
+    dicto: {
+      headline: 'Zet je stem om in tekst',
+      description: 'Schrijf e-mails, berichten en documenten sneller met je stem. Besteed minder tijd aan typen en krijg meer gedaan.',
+      cta: 'Ontdek Dicto.me',
+    },
+  },
+  pl: {
+    welcome_page: {
+      heading: 'Więcej narzędzi od naszego zespołu',
+      subtitle: 'Poznaj inne narzędzia, które stworzyliśmy, aby ułatwić Ci codzienną pracę.',
+    },
+    uninstall_page: {
+      heading: 'Może Ci się również spodobać',
+      subtitle: 'Poznaj inne narzędzia zwiększające produktywność od naszego zespołu.',
+    },
+    calendlab: {
+      headline: 'Planuj spotkania bez wysiłku',
+      description: 'Pozwól innym rezerwować spotkania bez wymiany dziesiątek wiadomości. Połącz swoje kalendarze i zautomatyzuj umawianie rozmów.',
+      cta: 'Poznaj CalendLab',
+    },
+    dicto: {
+      headline: 'Zamieniaj głos na tekst',
+      description: 'Pisz e-maile, wiadomości i dokumenty szybciej za pomocą głosu. Spędzaj mniej czasu na pisaniu na klawiaturze, a więcej na działaniu.',
+      cta: 'Poznaj Dicto.me',
+    },
+  },
+  ru: {
+    welcome_page: {
+      heading: 'Другие продукты нашей команды',
+      subtitle: 'Попробуйте другие инструменты, которые мы создали для продуктивной работы.',
+    },
+    uninstall_page: {
+      heading: 'Вам также может понравиться',
+      subtitle: 'Познакомьтесь с другими продуктами нашей команды.',
+    },
+    calendlab: {
+      headline: 'Планируйте встречи без лишней переписки',
+      description: 'Подключите календарь и позвольте клиентам и коллегам самостоятельно выбирать удобное время для встречи.',
+      cta: 'Попробовать CalendLab',
+    },
+    dicto: {
+      headline: 'Превращайте речь в текст',
+      description: 'Пишите письма, сообщения и документы голосом. Тратьте меньше времени на набор текста.',
+      cta: 'Попробовать Dicto.me',
+    },
+  },
+  tr: {
+    welcome_page: {
+      heading: 'Ekibimizden diğer araçlar',
+      subtitle: 'İş gününüzü kolaylaştırmak için geliştirdiğimiz diğer araçları keşfedin.',
+    },
+    uninstall_page: {
+      heading: 'Bunlar da ilginizi çekebilir',
+      subtitle: 'Ekibimizin geliştirdiği diğer verimlilik araçlarını keşfedin.',
+    },
+    calendlab: {
+      headline: 'Toplantıları zahmetsizce planlayın',
+      description: 'Uzun e-posta trafiği olmadan insanların sizinle zaman ayırmasını sağlayın. Takvimlerinizi bağlayın ve toplantı planlamasını otomatikleştirin.',
+      cta: 'CalendLab’ı Keşfet',
+    },
+    dicto: {
+      headline: 'Sesinizi metne dönüştürün',
+      description: 'E-postaları, mesajları ve belgeleri sesinizle daha hızlı yazın. Klavyede daha az zaman harcayın, işlerinize odaklanın.',
+      cta: 'Dicto.me’yi Keşfet',
+    },
+  },
+  ja: {
+    welcome_page: {
+      heading: '開発チームのその他のツール',
+      subtitle: '日々の業務をより快適にするために私たちが開発した他のツールをご紹介します。',
+    },
+    uninstall_page: {
+      heading: 'こちらのツールもおすすめ',
+      subtitle: '私たちのチームが開発した他の生産性向上ツールをご覧ください。',
+    },
+    calendlab: {
+      headline: '日程調整をもっとスムーズに',
+      description: 'メールの往復なしで予約を受け付けられます。カレンダーを連携してミーティングの予約調整を自動化しましょう。',
+      cta: 'CalendLabを見る',
+    },
+    dicto: {
+      headline: '声をそのままテキストに変換',
+      description: 'メールやチャット、ドキュメントを音声で素早く入力。タイピングの時間を減らして本来の作業に集中できます。',
+      cta: 'Dicto.meを見る',
+    },
+  },
+  ko: {
+    welcome_page: {
+      heading: '저희 팀이 만든 다른 도구',
+      subtitle: '업무 효율을 높이기 위해 저희 팀이 개발한 다른 생산성 도구를 만나보세요.',
+    },
+    uninstall_page: {
+      heading: '이런 도구도 추천해 드려요',
+      subtitle: '저희 팀이 만든 다른 생산성 도구를 살펴보세요.',
+    },
+    calendlab: {
+      headline: '번거로움 없는 간편한 미팅 일정 예약',
+      description: '번거로운 이메일 조율 없이 상대방이 가능한 시간을 예약하도록 하세요. 캘린더를 연동해 일정 관리를 자동화할 수 있습니다.',
+      cta: 'CalendLab 둘러보기',
+    },
+    dicto: {
+      headline: '음성을 텍스트로 빠르게 변환',
+      description: '이메일, 메시지, 문서를 목소리로 더 빠르게 작성하세요. 타이핑 시간을 줄이고 더 중요한 일에 집중할 수 있습니다.',
+      cta: 'Dicto.me 둘러보기',
+    },
+  },
+  'zh-cn': {
+    welcome_page: {
+      heading: '我们团队打造的其他工具',
+      subtitle: '探索我们为提升日常工作效率而打造的其他产品。',
+    },
+    uninstall_page: {
+      heading: '您可能也会喜欢',
+      subtitle: '了解我们团队开发的其他效率工具。',
+    },
+    calendlab: {
+      headline: '轻松安排会议日程',
+      description: '无需反复邮件沟通即可让他人预约您的时间。连接日历，自动完成会议日程安排。',
+      cta: '了解 CalendLab',
+    },
+    dicto: {
+      headline: '将您的语音实时转为文字',
+      description: '用语音更快地撰写邮件、消息和文档。减少打字时间，更专注于完成工作。',
+      cta: '了解 Dicto.me',
+    },
+  },
+  'zh-tw': {
+    welcome_page: {
+      heading: '我們團隊打造的其他工具',
+      subtitle: '探索我們為讓日常工作更輕鬆而打造的其他工具。',
+    },
+    uninstall_page: {
+      heading: '您可能也會喜歡',
+      subtitle: '探索我們團隊開發的其他生產力工具。',
+    },
+    calendlab: {
+      headline: '輕鬆安排會議行程',
+      description: '無需來回寄信即可讓他人預約您的時間。連結行事曆，自動完成會議排程。',
+      cta: '探索 CalendLab',
+    },
+    dicto: {
+      headline: '將您的語音轉換為文字',
+      description: '用語音更快撰寫郵件、訊息與文件。減少打字時間，把時間留給真正重要的工作。',
+      cta: '探索 Dicto.me',
+    },
+  },
+  hi: {
+    welcome_page: {
+      heading: 'हमारी टीम के अन्य टूल्स',
+      subtitle: 'अपने कार्यदिवस को आसान बनाने के लिए हमारे द्वारा बनाए गए अन्य टूल्स देखें।',
+    },
+    uninstall_page: {
+      heading: 'आपको यह भी पसंद आ सकता है',
+      subtitle: 'हमारी टीम के अन्य प्रोडक्टिविटी टूल्स देखें।',
+    },
+    calendlab: {
+      headline: 'बिना झंझट मीटिंग शेड्यूल करें',
+      description: 'बार-बार ईमेल किए बिना लोगों को आपके साथ समय बुक करने दें। अपने कैलेंडर कनेक्ट करें और मीटिंग शेड्यूलिंग को ऑटोमेट करें।',
+      cta: 'CalendLab देखें',
+    },
+    dicto: {
+      headline: 'अपनी आवाज़ को टेक्स्ट में बदलें',
+      description: 'अपनी आवाज़ से ईमेल, संदेश और दस्तावेज़ तेज़ी से लिखें। टाइपिंग में कम समय लगाएं और अधिक काम पूरा करें।',
+      cta: 'Dicto.me देखें',
+    },
+  },
+  id: {
+    welcome_page: {
+      heading: 'Alat lain dari tim kami',
+      subtitle: 'Temukan alat lain yang kami buat untuk mempermudah hari kerja Anda.',
+    },
+    uninstall_page: {
+      heading: 'Anda mungkin juga menyukai',
+      subtitle: 'Jelajahi alat produktivitas lainnya dari tim kami.',
+    },
+    calendlab: {
+      headline: 'Jadwalkan rapat dengan mudah',
+      description: 'Biarkan orang memesan waktu dengan Anda tanpa bolak-balik email. Hubungkan kalender Anda dan otomatiskan penjadwalan rapat.',
+      cta: 'Jelajahi CalendLab',
+    },
+    dicto: {
+      headline: 'Ubah suara Anda menjadi teks',
+      description: 'Tulis email, pesan, dan dokumen lebih cepat dengan suara Anda. Kurangi waktu mengetik dan selesaikan lebih banyak pekerjaan.',
+      cta: 'Jelajahi Dicto.me',
+    },
+  },
+};
+
+for (const [localeCode, promoCopy] of Object.entries(crossPromoByLocale)) {
+  if (translations[localeCode]) {
+    translations[localeCode].crossPromo = promoCopy;
+  }
+}
+
+function mergeCrossPromo(base, override) {
+  if (!override) return base;
+  const merged = { ...base };
+  for (const key of Object.keys({ ...base, ...override })) {
+    const baseEntry = base[key];
+    const overrideEntry = override[key];
+    merged[key] =
+      typeof baseEntry === 'object' && baseEntry !== null
+        ? { ...baseEntry, ...(overrideEntry || {}) }
+        : (overrideEntry ?? baseEntry);
+  }
+  return merged;
+}
+
 export function getCopy(locale = 'en') {
   const code = getLocaleMeta(locale).code;
   if (code === 'en' || !translations[code]) return en;
@@ -2999,5 +3342,6 @@ export function getCopy(locale = 'en') {
     finalCta: { ...en.finalCta, ...target.finalCta },
     welcome: { ...en.welcome, ...target.welcome },
     uninstall: { ...en.uninstall, ...target.uninstall },
+    crossPromo: mergeCrossPromo(en.crossPromo, target.crossPromo),
   };
 }
