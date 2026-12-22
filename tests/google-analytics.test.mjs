@@ -30,3 +30,51 @@ test("paywall and payment-success wire GA4 begin_checkout and purchase events", 
   assert.match(paywall, /trackBeginCheckout\(/);
   assert.match(success, /trackPurchase\(/);
 });
+
+test("checkout waits for GA processing but releases payment on timeout, missing tag or error", async () => {
+  const { default: ts } = await import("typescript");
+  const { runInNewContext } = await import("node:vm");
+  const source = await readFile(new URL("../src/lib/analytics.ts", import.meta.url), "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const api = {};
+  let timer;
+  const window = {
+    setTimeout(fn, ms) {
+      assert.equal(ms, 1500);
+      timer = fn;
+      return 1;
+    },
+    clearTimeout() { timer = undefined; },
+  };
+  runInNewContext(outputText, { window, exports: api, require: () => ({}) });
+  const start = () => api.trackBeginCheckout({ billingInterval: "month", paywallFeature: "smart-auto-blur" });
+  await start();
+  assert.equal(timer, undefined);
+  window.gtag = () => { throw new Error("blocked"); };
+  await start();
+  assert.equal(timer, undefined);
+
+  const calls = [];
+  window.gtag = (...args) => calls.push(args);
+  let done = false;
+  const pending = start().then(() => { done = true; });
+  await Promise.resolve();
+  assert.equal(done, false);
+  assert.equal(calls.length, 1);
+  const [command, event, payload] = calls[0];
+  assert.equal(command, "event");
+  assert.equal(event, "begin_checkout");
+  assert.equal(payload.value, 5);
+  assert.equal(payload.items[0].item_id, "pro_monthly");
+  payload.event_callback();
+  await pending;
+  assert.equal(timer, undefined);
+
+  const stalled = start();
+  timer();
+  await stalled;
+  calls[1][2].event_callback();
+  assert.equal(calls.length, 2);
+});

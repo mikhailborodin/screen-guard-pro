@@ -73,7 +73,7 @@ const Paywall = () => {
 
     try {
       const attr = getWebAttribution();
-      trackBeginCheckout({ billingInterval, paywallFeature });
+      const checkoutTracking = trackBeginCheckout({ billingInterval, paywallFeature });
       trackWebEvent("checkout_started", {
         billing_interval: billingInterval,
         feature: paywallFeature,
@@ -85,6 +85,7 @@ const Paywall = () => {
         paywallFeature,
         attribution: attr.firstTouch,
       });
+      await checkoutTracking;
       window.location.assign(checkoutUrl);
     } catch (checkoutError) {
       setError(checkoutError instanceof Error ? checkoutError.message : "Unable to start checkout.");

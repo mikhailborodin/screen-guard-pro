@@ -58,20 +58,36 @@ export const trackInstallClick = ({ target, placement, targetUrl }: InstallClick
 
 export const trackBeginCheckout = ({ billingInterval, paywallFeature }: CheckoutEventPayload) => {
   const plan = planMetaByInterval[billingInterval] ?? planMetaByInterval.year;
-  window.gtag?.("event", "begin_checkout", {
-    currency: "USD",
-    value: plan.price,
-    billing_interval: billingInterval,
-    paywall_feature: paywallFeature,
-    items: [
-      {
-        item_id: plan.id,
-        item_name: plan.name,
-        price: plan.price,
-        quantity: 1,
-      },
-    ],
-    transport_type: "beacon",
+  const gtag = window.gtag;
+  if (!gtag) return Promise.resolve();
+
+  // Start checkout in parallel. Blocked or stalled analytics must never prevent payment.
+  return new Promise<void>((resolve) => {
+    const timeout = window.setTimeout(resolve, 1500);
+    const finish = () => {
+      window.clearTimeout(timeout);
+      resolve();
+    };
+    try {
+      gtag("event", "begin_checkout", {
+        currency: "USD",
+        value: plan.price,
+        billing_interval: billingInterval,
+        paywall_feature: paywallFeature,
+        items: [
+          {
+            item_id: plan.id,
+            item_name: plan.name,
+            price: plan.price,
+            quantity: 1,
+          },
+        ],
+        transport_type: "beacon",
+        event_callback: finish,
+      });
+    } catch {
+      finish();
+    }
   });
 };
 
