@@ -61,19 +61,15 @@ export function trackPromoViewed({
 }
 
 export function trackPromoClicked({
+  clickId,
   targetProduct,
   placement,
   position,
   locale,
   variant = CROSS_PROMO_DEFAULT_VARIANT,
-}: TrackPromoInput): boolean {
-  const props: PromoEventProperties = createCrossPromoEventProperties({
-    targetProduct,
-    placement,
-    position,
-    locale,
-    variant,
-  });
+}: TrackPromoInput & { clickId?: string }): boolean {
+  const props = createCrossPromoEventProperties({ targetProduct, placement, position, locale, variant });
+  if (clickId) props.click_id = clickId;
   return emitCrossPromoEvent('cross_promo_clicked', props);
 }
 

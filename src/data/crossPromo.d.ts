@@ -13,6 +13,7 @@ export type PromoProduct = {
 };
 
 export type PromoEventProperties = {
+  click_id?: string;
   source_product: 'screen_privacy_blur';
   target_product: string;
   placement: PromoPlacement;
@@ -60,3 +61,4 @@ export function crossPromoHtml(
   products?: PromoProduct[],
 ): string;
 export function initializeCrossPromo(root?: ParentNode): () => void;
+export function preparePromoClick(card: HTMLAnchorElement, win: Window, consent: boolean): string | undefined;

@@ -367,9 +367,13 @@ test("IntersectionObserver tracks impressions per card after 50% visibility for 
   dictoCard.dispatchClick(clickEvent);
   dictoCard.dispatchClick(clickEvent);
   assert.equal(env.posthogCaptures.length, 3);
+  const id = new URL(dictoCard.href).searchParams.get("click_id");
+  assert.match(id, /^[a-f0-9-]{36}$/);
+  assert.equal(env.sentTelemetry.at(-1).body.click_id, id);
   assert.deepEqual(env.posthogCaptures[2], {
     eventName: "cross_promo_clicked",
     props: {
+      click_id: id,
       source_product: "screen_privacy_blur",
       target_product: "dicto",
       placement: "welcome_page",
@@ -389,6 +393,10 @@ test("IntersectionObserver tracks impressions per card after 50% visibility for 
     "cross_promo_clicked",
   ]);
 
+  dictoCard.dispatchClick({});
+  assert.notEqual(new URL(dictoCard.href).searchParams.get("click_id"), id);
+  env.flushTimers();
+  assert.equal(new URL(dictoCard.href).searchParams.has("click_id"), false);
   cleanup();
 });
 
@@ -407,6 +415,7 @@ test("analytics consent preferences suppress cross_promo_viewed and cross_promo_
   env.flushTimers(1000);
   env.cards[0].dispatchClick({});
   assert.equal(env.posthogCaptures.length, 0);
+  assert.equal(new URL(env.cards[0].href).searchParams.has("click_id"), false);
 
   // PostHog opt-out is also respected
   env.storage.delete("pb_analytics_consent");
@@ -522,4 +531,35 @@ test("built static Welcome and Uninstall pages contain cross-promo blocks while 
   );
 
   assert.match(uninstallRuHtml, /Вам также может понравиться/);
+});
+
+test("conversion origins accept only their own minimal payload and never stitch a visitor", async () => {
+  const events = [];
+  const handle = await loadEdgeFunction("web-telemetry", {}, {
+    POSTHOG_PROJECT_API_KEY: "test", POSTHOG_HOST: "https://us.i.posthog.com",
+  }, { fetch: async (_, init) => {
+    events.push(...JSON.parse(init.body).batch);
+    return new Response("{}");
+  } });
+  const id = "29d17232-e17d-407a-a847-c8d09d288ecc";
+  const send = (origin, event, extra = {}) => handle(new Request("https://example.test/", {
+    method: "POST", headers: { origin },
+    body: JSON.stringify({ event, placement: "welcome_page", click_id: id, ...extra }),
+  }));
+  for (const [origin, event, product] of [
+    ["https://calendlab.com", "cross_promo_registered", "calendlab"],
+    ["https://dicto.me", "cross_promo_download_clicked", "dicto"],
+  ]) {
+    assert.equal((await send(origin, event)).status, 200);
+    const props = events.at(-1).properties;
+    assert.equal(props.click_id, id);
+    assert.equal(props.target_product, product);
+    assert.equal(props.$process_person_profile, false);
+    assert.equal(props.$ip, null);
+    assert.equal((await send(origin, event, { visitor_id: id })).status, 400);
+    assert.equal((await send(origin, event, { click_id: "bad" })).status, 400);
+    assert.equal((await send(origin, "cross_promo_clicked")).status, 400);
+  }
+  assert.equal((await send("https://dicto.me", "cross_promo_registered")).status, 400);
+  assert.equal(events.length, 2);
 });

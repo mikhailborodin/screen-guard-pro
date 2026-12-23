@@ -10,7 +10,7 @@ import { marketingStyles } from "../src/data/marketingStyles.mjs";
 import { installActionsHtml, attributeInstallLinks, initializeConversion } from "../src/data/conversion.mjs";
 import { faqHtml, faqSchema, faqsForPage, getHomeFaqs } from "../src/data/faq.mjs";
 import { uninstallHtml, initializeRetention } from "../src/data/retention.mjs";
-import { crossPromoHtml, initializeCrossPromo } from "../src/data/crossPromo.mjs";
+import { crossPromoHtml, initializeCrossPromo, preparePromoClick } from "../src/data/crossPromo.mjs";
 import { initializeWebTelemetry } from "../src/data/webTelemetry.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -465,7 +465,7 @@ const renderWelcome = (locale = "en") => {
     locale,
     alternateBasePath: "/welcome/",
     analyticsScript: deferredAnalytics,
-    body: `<header class="m-wrap home-nav">${navigation(locale, "/welcome/")}</header><main>${welcomeHtml(locale)}${crossPromoHtml("welcome_page", locale)}</main><div class="m-wrap home-footer">${footer(locale, "/welcome/")}</div><script>(${initializeDemo.toString()})();(${initializeCrossPromo.toString()})();</script>`,
+    body: `<header class="m-wrap home-nav">${navigation(locale, "/welcome/")}</header><main>${welcomeHtml(locale)}${crossPromoHtml("welcome_page", locale)}</main><div class="m-wrap home-footer">${footer(locale, "/welcome/")}</div><script>(${initializeDemo.toString()})();(${initializeCrossPromo.toString()})(document, ${preparePromoClick.toString()});</script>`,
   });
 };
 
@@ -480,7 +480,7 @@ const renderUninstall = (locale = "en") => {
     alternateBasePath: "/uninstall/",
     robots: "noindex,follow",
     analyticsScript: deferredAnalytics,
-    body: `<header class="m-wrap home-nav">${navigation(locale, "/uninstall/")}</header><main>${uninstallHtml(locale)}${crossPromoHtml("uninstall_page", locale)}</main><div class="m-wrap home-footer">${footer(locale, "/uninstall/")}</div><script>(${initializeRetention.toString()})();(${initializeCrossPromo.toString()})();</script>`,
+    body: `<header class="m-wrap home-nav">${navigation(locale, "/uninstall/")}</header><main>${uninstallHtml(locale)}${crossPromoHtml("uninstall_page", locale)}</main><div class="m-wrap home-footer">${footer(locale, "/uninstall/")}</div><script>(${initializeRetention.toString()})();(${initializeCrossPromo.toString()})(document, ${preparePromoClick.toString()});</script>`,
   });
 };
 
