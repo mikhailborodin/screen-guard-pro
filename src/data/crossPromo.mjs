@@ -211,8 +211,24 @@ export function crossPromoHtml(placement = 'welcome_page', locale = 'en', produc
   return `<section class="m-wrap m-cross-promo${isUninstall ? ' m-cross-promo--uninstall' : ''}" aria-labelledby="${escapeHtml(headingId)}" data-cross-promo-section="${escapeHtml(placement)}"><div class="m-cross-promo-header"><h2 id="${escapeHtml(headingId)}" class="m-cross-promo-heading">${escapeHtml(sectionCopy.heading)}</h2><p class="m-cross-promo-subtitle">${escapeHtml(sectionCopy.subtitle)}</p></div><div class="m-cross-promo-grid${isSingle ? ' m-cross-promo-grid--single' : ''}">${cardsHtml}</div></section>`;
 }
 
+// Set the destination synchronously before the browser follows the link.
+// Restore the clean link for copy-link, retries and consent changes.
+export function preparePromoClick(card, win, consent) {
+  const url = new URL(card.href);
+  url.searchParams.delete('click_id');
+  const clean = url.href;
+  const id = consent ? win.crypto?.randomUUID?.() : undefined;
+  if (id) url.searchParams.set('click_id', id);
+  const destination = url.href;
+  card.href = destination;
+  if (id) win.setTimeout(() => {
+    if (card.href === destination) card.href = clean;
+  }, 0);
+  return id;
+}
+
 // Self-contained initializer so static pre-rendered Welcome/Uninstall HTML can embed it via .toString() without loading React.
-export function initializeCrossPromo(root = document) {
+export function initializeCrossPromo(root = document, prepare = preparePromoClick) {
   const doc = root?.ownerDocument || root;
   const win = doc?.defaultView || (typeof window !== 'undefined' ? window : undefined);
   if (!win || !doc || typeof root?.querySelectorAll !== 'function') return () => {};
@@ -269,7 +285,7 @@ export function initializeCrossPromo(root = document) {
     return true;
   };
 
-  const emit = (eventName, card) => {
+  const emit = (eventName, card, clickId) => {
     if (!hasConsent()) return;
     const targetProduct = card.dataset?.promoProduct || '';
     const placement = card.dataset?.promoPlacement || '';
@@ -283,6 +299,7 @@ export function initializeCrossPromo(root = document) {
       placement,
       position,
       variant: 'default',
+      ...(clickId ? { click_id: clickId } : {}),
       locale,
     };
 
@@ -357,10 +374,15 @@ export function initializeCrossPromo(root = document) {
     const onClick = (event) => {
       if (event && event.__pbCrossPromoHandled) return;
       if (event) event.__pbCrossPromoHandled = true;
-      emit('cross_promo_clicked', card);
+      if (event?.type === 'auxclick' && event.button !== 1) return;
+      emit('cross_promo_clicked', card, prepare(card, win, hasConsent()));
     };
     card.addEventListener('click', onClick);
-    return () => card.removeEventListener('click', onClick);
+    card.addEventListener('auxclick', onClick);
+    return () => {
+      card.removeEventListener('click', onClick);
+      card.removeEventListener('auxclick', onClick);
+    };
   });
 
   return () => {

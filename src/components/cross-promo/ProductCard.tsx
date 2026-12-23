@@ -1,6 +1,6 @@
 import { useRef, type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { getPromoProductCopy } from '@/data/crossPromo.mjs';
+import { getPromoProductCopy, hasCrossPromoAnalyticsConsent, preparePromoClick } from '@/data/crossPromo.mjs';
 import type { PromoPlacement, PromoProduct } from './config';
 import { trackPromoClicked, usePromoCardImpression } from './tracking';
 import { buildPromoProductUrl } from './urlBuilder';
@@ -40,6 +40,7 @@ export const ProductCard = ({
     if (event.nativeEvent.__pbCrossPromoHandled) return;
     event.nativeEvent.__pbCrossPromoHandled = true;
     trackPromoClicked({
+      clickId: preparePromoClick(event.currentTarget, window, hasCrossPromoAnalyticsConsent()),
       targetProduct: product.id,
       placement,
       position,
@@ -54,6 +55,7 @@ export const ProductCard = ({
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
+      onAuxClick={(event) => { if (event.button === 1) handleClick(event); }}
       className="m-cross-promo-card"
       data-cross-promo-card=""
       data-cross-promo-managed="react"

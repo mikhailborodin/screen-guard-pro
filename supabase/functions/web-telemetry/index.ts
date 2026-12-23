@@ -87,7 +87,13 @@ function sanitizeFirstTouch(raw: unknown) {
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") || "";
-  const allowed = isAllowedOrigin(origin);
+  // Partner origins can only report their own conversion, never a first-party event.
+  const partner = origin === "https://calendlab.com"
+    ? { product: "calendlab", event: "cross_promo_registered" }
+    : origin === "https://dicto.me"
+      ? { product: "dicto", event: "cross_promo_download_clicked" }
+      : null;
+  const allowed = partner !== null || isAllowedOrigin(origin);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -130,6 +136,19 @@ Deno.serve(async (request) => {
   }
 
   const event = typeof payload.event === "string" ? payload.event : "";
+  if (partner) {
+    const { click_id, placement } = payload;
+    if (event !== partner.event || typeof click_id !== "string" || !uuidRe.test(click_id) ||
+        typeof placement !== "string" || !allowedCrossPromoPlacements.has(placement) ||
+        Object.keys(payload).some(key => !["click_id", "placement", "event"].includes(key))) {
+      return reply(400, { error: "Invalid conversion." });
+    }
+    return capture([{ event, properties: {
+      distinct_id: "promo:" + click_id, click_id, placement,
+      source_product: "screen_privacy_blur", target_product: partner.product,
+      "$process_person_profile": false, "$ip": null, "$geoip_disable": true,
+    } }]);
+  }
   const visitorId = typeof payload.visitor_id === "string" ? payload.visitor_id : "";
   const installId = typeof payload.install_id === "string" ? payload.install_id : "";
   const path = typeof payload.path === "string" ? payload.path : "";
@@ -149,6 +168,14 @@ Deno.serve(async (request) => {
   }
 
   const eventSpecific: Record<string, unknown> = {};
+  if (payload.click_id !== undefined) {
+    if (event !== "cross_promo_clicked" || typeof payload.click_id !== "string" ||
+        !uuidRe.test(payload.click_id) || !allowedCrossPromoPlacements.has(String(payload.placement)) ||
+        !["calendlab", "dicto"].includes(String(payload.target_product))) {
+      return reply(400, { error: "Invalid click." });
+    }
+    eventSpecific.click_id = payload.click_id;
+  }
   if (payload.feature !== undefined) {
     if (typeof payload.feature !== "string" || !allowedFeatures.has(payload.feature)) {
       return reply(400, { error: "Invalid feature." });
@@ -219,12 +246,6 @@ Deno.serve(async (request) => {
     eventSpecific.from_extension_install = payload.from_extension_install;
   }
 
-  const apiKey = Deno.env.get("POSTHOG_PROJECT_API_KEY");
-  const host = Deno.env.get("POSTHOG_HOST") || "";
-  if (!apiKey || !["https://eu.i.posthog.com", "https://us.i.posthog.com"].includes(host)) {
-    return reply(503, { error: "Telemetry is not configured." });
-  }
-
   const firstTouch = sanitizeFirstTouch(payload.first_touch);
   const distinctId = installId || visitorId;
   const setOnceProps: Record<string, string> = {};
@@ -274,15 +295,25 @@ Deno.serve(async (request) => {
     },
   });
 
-  try {
-    const response = await fetch(`${host}/batch/`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ api_key: apiKey, batch }),
-      signal: AbortSignal.timeout(5000),
-    });
-    return response.ok ? reply(200, { ok: true }) : reply(502, { error: "Could not capture event." });
-  } catch {
-    return reply(502, { error: "Could not capture event." });
+  return capture(batch);
+
+  async function capture(batch: Array<Record<string, unknown>>) {
+    const apiKey = Deno.env.get("POSTHOG_PROJECT_API_KEY");
+    const host = Deno.env.get("POSTHOG_HOST") || "";
+    if (!apiKey || !["https://eu.i.posthog.com", "https://us.i.posthog.com"].includes(host)) {
+      return reply(503, { error: "Telemetry is not configured." });
+    }
+
+    try {
+      const response = await fetch(`${host}/batch/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ api_key: apiKey, batch }),
+        signal: AbortSignal.timeout(5000),
+      });
+      return response.ok ? reply(200, { ok: true }) : reply(502, { error: "Could not capture event." });
+    } catch {
+      return reply(502, { error: "Could not capture event." });
+    }
   }
 });
