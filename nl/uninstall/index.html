@@ -229,7 +229,7 @@ body{background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linea
   survey.addEventListener('change', onChange);
   websiteForm.addEventListener('submit', onSubmit);
   return () => { survey.removeEventListener('change', onChange); websiteForm.removeEventListener('submit', onSubmit); };
-})();(function initializeCrossPromo(root = document) {
+})();(function initializeCrossPromo(root = document, prepare = preparePromoClick) {
   const doc = root?.ownerDocument || root;
   const win = doc?.defaultView || (typeof window !== 'undefined' ? window : undefined);
   if (!win || !doc || typeof root?.querySelectorAll !== 'function') return () => {};
@@ -286,7 +286,7 @@ body{background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linea
     return true;
   };
 
-  const emit = (eventName, card) => {
+  const emit = (eventName, card, clickId) => {
     if (!hasConsent()) return;
     const targetProduct = card.dataset?.promoProduct || '';
     const placement = card.dataset?.promoPlacement || '';
@@ -300,6 +300,7 @@ body{background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linea
       placement,
       position,
       variant: 'default',
+      ...(clickId ? { click_id: clickId } : {}),
       locale,
     };
 
@@ -374,10 +375,15 @@ body{background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linea
     const onClick = (event) => {
       if (event && event.__pbCrossPromoHandled) return;
       if (event) event.__pbCrossPromoHandled = true;
-      emit('cross_promo_clicked', card);
+      if (event?.type === 'auxclick' && event.button !== 1) return;
+      emit('cross_promo_clicked', card, prepare(card, win, hasConsent()));
     };
     card.addEventListener('click', onClick);
-    return () => card.removeEventListener('click', onClick);
+    card.addEventListener('auxclick', onClick);
+    return () => {
+      card.removeEventListener('click', onClick);
+      card.removeEventListener('auxclick', onClick);
+    };
   });
 
   return () => {
@@ -390,7 +396,19 @@ body{background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linea
       cleanup();
     }
   };
-})();</script><script>(function initializeConversion(root = document) {
+})(document, function preparePromoClick(card, win, consent) {
+  const url = new URL(card.href);
+  url.searchParams.delete('click_id');
+  const clean = url.href;
+  const id = consent ? win.crypto?.randomUUID?.() : undefined;
+  if (id) url.searchParams.set('click_id', id);
+  const destination = url.href;
+  card.href = destination;
+  if (id) win.setTimeout(() => {
+    if (card.href === destination) card.href = clean;
+  }, 0);
+  return id;
+});</script><script>(function initializeConversion(root = document) {
   const win = root.ownerDocument?.defaultView || window;
   const nav = win.navigator;
   const media = win.matchMedia('(max-width: 767px)');
