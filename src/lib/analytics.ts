@@ -58,20 +58,64 @@ export const trackInstallClick = ({ target, placement, targetUrl }: InstallClick
 
 export const trackBeginCheckout = ({ billingInterval, paywallFeature }: CheckoutEventPayload) => {
   const plan = planMetaByInterval[billingInterval] ?? planMetaByInterval.year;
-  window.gtag?.("event", "begin_checkout", {
-    currency: "USD",
-    value: plan.price,
-    billing_interval: billingInterval,
-    paywall_feature: paywallFeature,
-    items: [
-      {
-        item_id: plan.id,
-        item_name: plan.name,
-        price: plan.price,
-        quantity: 1,
-      },
-    ],
-    transport_type: "beacon",
+  const gtag = window.gtag;
+  if (!gtag) return Promise.resolve();
+
+  // Start checkout in parallel. Blocked or stalled analytics must never prevent payment.
+  return new Promise<void>((resolve) => {
+    let observer: PerformanceObserver | undefined;
+    let timeout: number;
+    const finish = () => {
+      observer?.disconnect();
+      observer = undefined;
+      window.clearTimeout(timeout);
+      resolve();
+    };
+    timeout = window.setTimeout(finish, 1500);
+    // A callback only confirms processing. GA4 can still hold a non-key event
+    // in its batch for five seconds. Release early when the request completes.
+    if (window.PerformanceObserver?.supportedEntryTypes?.includes("resource")) {
+      try {
+        observer = new window.PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!entry.name.includes("/g/collect")) continue;
+            const url = new URL(entry.name);
+            if (url.searchParams.get("en") === "begin_checkout" &&
+                url.searchParams.get("tid") === "G-PE695ZZE0F") {
+              finish();
+              return;
+            }
+          }
+        });
+        observer.observe({ entryTypes: ["resource"] });
+      } catch {
+        observer = undefined;
+      }
+    }
+    try {
+      gtag("event", "begin_checkout", {
+        currency: "USD",
+        value: plan.price,
+        billing_interval: billingInterval,
+        paywall_feature: paywallFeature,
+        items: [
+          {
+            item_id: plan.id,
+            item_name: plan.name,
+            price: plan.price,
+            quantity: 1,
+          },
+        ],
+        transport_type: "beacon",
+        event_callback: () => {
+          if (!observer) return finish();
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(finish, 5500);
+        },
+      });
+    } catch {
+      finish();
+    }
   });
 };
 
