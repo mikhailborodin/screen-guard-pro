@@ -77,7 +77,7 @@ export const MacDesktopApp = () => {
                 </a>
               </Button>
               <p className="text-sm text-muted-foreground">
-                <a href="/desktop/" className="underline">Desktop downloads for Mac and Windows</a>
+                <a href="/desktop/" className="underline">PrivacyBlur Desktop for Mac</a>
               </p>
             </div>
           </div>
