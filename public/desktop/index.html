@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrivacyBlur Desktop · macOS</title>
+<link rel="canonical" href="https://privacyblur.co/desktop/">
+<meta name="description" content="Download PrivacyBlur Desktop for local document masking on macOS. Protect your screen with blur overlays on Mac.">
+<link rel="icon" href="../app-icon.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./desktop.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="../app-icon.png" alt="" width="34" height="34">Screen Privacy Blur</a><button id="lang" aria-label="Switch language">RU</button></header>
+<main>
+<section>
+<div>
+<div class="overline">PRIVACYBLUR &nbsp; / &nbsp; DESKTOP</div>
+<h1 data-ru="Скройте данные.">Hide the details.</h1>
+<div class="accent" data-ru="Сохраните смысл.">Keep the context.</div>
+<p id="intro" data-ru="Создавайте обезличенные копии документов на своём компьютере. Выбирайте, что скрыть, и проверяйте результат перед сохранением.">Create masked copies of documents on your computer. Choose what to hide and review each change before saving.</p>
+<a class="cta" href="#downloads"><span data-ru="Выбрать версию">Choose a download</span> ↓</a>
+</div>
+<div class="sheet">
+<div class="bar"><i></i><i></i><i></i><b>Contacts.xlsx</b></div>
+<div class="sample"><span data-ru="Пример замены">Sample preview</span><button id="toggle" aria-pressed="true" data-ru="До замены">Show original</button></div>
+<table><thead><tr><th></th><th data-ru="ФИО">Name</th><th data-ru="Отдел">Team</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code data-demo="Alex Lee">[K-01]</code></td><td data-ru="Дизайн">Design</td></tr>
+<tr><td>2</td><td><code data-demo="Robin Hill">[K-02]</code></td><td data-ru="Финансы">Finance</td></tr>
+<tr><td>3</td><td><code data-demo="Alex Lee">[K-01]</code></td><td data-ru="Дизайн">Design</td></tr>
+</tbody></table>
+<div class="caption" data-ru="Одинаковые имена получают общую метку для группировки.">Matching names share a label so you can group rows.</div>
+</div>
+</section>
+<h2 id="downloads" data-ru="Скачать приложение">Desktop downloads</h2>
+<div class="cards">
+<article id="mac">
+<h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M1 20h22"/></svg>macOS</h3>
+<p data-ru="macOS 14+ · Apple Silicon. Обезличивание документов и размытие экрана.">macOS 14+ · Apple silicon. Document masking and screen blur.</p>
+<a class="cta" href="/downloads/ScreenPrivacyBlurMac.dmg" data-ru="Скачать DMG">Download DMG</a>
+</article>
+<article id="win">
+<h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v9H2zm11 0h9v9h-9z"/></svg>Windows</h3>
+<p data-ru="Windows 11 · x64. Обезличивание и восстановление документов.">Windows 11 · x64. Mask and restore documents locally.</p>
+<span class="pending" data-ru="Пока недоступно">Not yet available</span>
+</article>
+</div>
+<div id="release" role="status"><a href="https://github.com/mikhailborodin/screen-guard-pro/releases/download/desktop-v0.3.0/SHA256SUMS.txt">v0.3.0 · SHA-256 ↗</a></div>
+</main>
+<footer><a href="/" data-ru="Расширение для Chrome">Chrome extension</a><a href="/support/" data-ru="Поддержка">Support</a></footer>
+</body></html>

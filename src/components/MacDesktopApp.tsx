@@ -77,7 +77,7 @@ export const MacDesktopApp = () => {
                 </a>
               </Button>
               <p className="text-sm text-muted-foreground">
-                DMG installer. Runs locally; no account required.
+                <a href="/desktop/" className="underline">PrivacyBlur Desktop for Mac</a>
               </p>
             </div>
           </div>
