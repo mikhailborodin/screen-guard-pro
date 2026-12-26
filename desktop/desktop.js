@@ -14,7 +14,17 @@ function render() {
   const masked = $("#toggle").getAttribute("aria-pressed") === "true";
   $(".sheet").classList.toggle("original", !masked);
   examples.forEach((el,i) => { el.textContent = masked ? labels[i] : el.dataset.demo; });
-  if (!masked) $("#toggle").textContent = ru ? "После замены" : "Show labels";
+  $("#view").textContent = masked
+    ? (ru ? "Копия для ИИ" : "Copy for AI")
+    : (ru ? "Оригинал" : "Original");
+  $(".answer").hidden = !masked;
+  $(".exposure").hidden = masked;
+  if (!masked) {
+    $("#toggle").textContent = ru ? "Показать копию" : "Show copy";
+    $(".caption").textContent = ru
+      ? "В первой и третьей строках один адрес. Покажите копию, чтобы увидеть замену."
+      : "Rows one and three share an address. Show the copy to see how it changes.";
+  }
 }
 $("#lang").onclick = () => { ru = !ru; render(); };
 $("#toggle").onclick = e => {
@@ -22,6 +32,24 @@ $("#toggle").onclick = e => {
   render();
 };
 render();
+
+for (const button of document.querySelectorAll(".copy")) {
+  let timer;
+  button.onclick = async () => {
+    const prompt = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      button.textContent = ru ? "Скопировано" : "Copied";
+    } catch {
+      window.getSelection()?.selectAllChildren(prompt);
+      button.textContent = ru ? "Скопируйте вручную" : "Copy manually";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = ru ? button.dataset.ru : button.dataset.en;
+    }, 2200);
+  };
+}
 
 function showRelease(data) {
   const tag = data.tag_name;
