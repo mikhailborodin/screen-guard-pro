@@ -85,3 +85,13 @@ aside h2{font-size:22px;margin-bottom:10px}
 
 .exposure{background:#282233}
 .exposure small,.exposure strong{color:#ffd497}
+
+.local{display:flex;align-items:flex-start;gap:12px;margin-top:30px;max-width:490px;font-size:15px}
+.local svg{width:20px;flex:none;color:var(--a);margin-top:2px}
+.local p{margin:5px 0 0;color:var(--text);font-size:14px}
+.guide li{display:flex;flex-direction:column}
+.guide li p{margin-bottom:20px}
+.snippet{margin-top:auto;background:#112634;border-radius:10px;padding:14px;color:#a0f2e6;font-size:15px}
+.choice{margin-top:38px;border-top:1px solid var(--line);padding-top:30px}
+.choice h3{font-size:22px}
+.choice p{max-width:860px;margin:10px 0 0}
