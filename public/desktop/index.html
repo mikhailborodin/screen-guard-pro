@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PrivacyBlur Desktop · macOS</title>
+<title>Mask sensitive data before AI analysis · PrivacyBlur for Mac</title>
 <link rel="canonical" href="https://privacyblur.co/desktop/">
-<meta name="description" content="Download PrivacyBlur Desktop for local document masking on macOS. Protect your screen with blur overlays on Mac.">
+<meta name="description" content="Prepare Excel sheets and text for AI analysis on your Mac. Replace private details with labels, review a separate copy and keep the original unchanged.">
 <link rel="icon" href="../app-icon.png">
 <link rel="stylesheet" href="./style.css">
 <script defer src="./desktop.js"></script>
@@ -16,23 +16,52 @@
 <section>
 <div>
 <div class="overline">PRIVACYBLUR &nbsp; / &nbsp; DESKTOP</div>
-<h1 data-ru="Скройте данные.">Hide the details.</h1>
-<div class="accent" data-ru="Сохраните смысл.">Keep the context.</div>
-<p id="intro" data-ru="Создавайте обезличенные копии документов на своём компьютере. Выбирайте, что скрыть, и проверяйте результат перед сохранением.">Create masked copies of documents on your computer. Choose what to hide and review each change before saving.</p>
-<a class="cta" href="#downloads"><span data-ru="Выбрать версию">Choose a download</span> ↓</a>
+<h1><span data-ru="Поручите анализ ИИ.">Let AI do the analysis.</span>
+<span class="accent" data-ru="Личные данные оставьте у себя.">Keep customer details private.</span></h1>
+<p id="intro" data-ru="PrivacyBlur создаёт копию документа и заменяет имена, почту и телефоны метками. Так ИИ сможет, например, посчитать повторные заказы, не получив контакты покупателей.">PrivacyBlur creates a copy of your file and replaces names, emails and phone numbers with labels. AI can then count repeat orders without seeing customer contact details.</p>
+<a class="cta" href="#downloads"><span data-ru="Скачать для Mac">Download for Mac</span> ↓</a>
+<a class="more" href="#uses"><span data-ru="Где пригодится">See use cases</span></a>
+<div class="local">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
+<div>
+<strong data-ru="Обработка на вашем Mac">Processed on your Mac</strong>
+<p data-ru="Приложение обрабатывает файл без загрузки на серверы PrivacyBlur или в облако. Оригинал не меняется. Только вы решаете, кому отправить копию.">PrivacyBlur never sends file contents to its servers, cloud storage or AI services. The original stays unchanged. You decide who gets the copy.</p>
+</div></div>
 </div>
 <div class="sheet">
-<div class="bar"><i></i><i></i><i></i><b>Contacts.xlsx</b></div>
-<div class="sample"><span data-ru="Пример замены">Sample preview</span><button id="toggle" aria-pressed="true" data-ru="До замены">Show original</button></div>
-<table><thead><tr><th></th><th data-ru="ФИО">Name</th><th data-ru="Отдел">Team</th></tr></thead>
-<tbody>
-<tr><td>1</td><td><code data-demo="Alex Lee">[K-01]</code></td><td data-ru="Дизайн">Design</td></tr>
-<tr><td>2</td><td><code data-demo="Robin Hill">[K-02]</code></td><td data-ru="Финансы">Finance</td></tr>
-<tr><td>3</td><td><code data-demo="Alex Lee">[K-01]</code></td><td data-ru="Дизайн">Design</td></tr>
-</tbody></table>
-<div class="caption" data-ru="Одинаковые имена получают общую метку для группировки.">Matching names share a label so you can group rows.</div>
+<div class="bar"><i></i><i></i><i></i><b>Orders.xlsx</b></div>
+<div class="sample"><span id="view" aria-live="polite"></span><button id="toggle" aria-pressed="true" data-ru="Показать оригинал">Show original</button></div>
+<table><thead><tr><th>№</th><th data-ru="Покупатель">Customer</th><th data-ru="Сумма, $">Total, $</th></tr></thead>
+<tbody><tr><td>1</td><td><code data-demo="alex@example.com">[K-01]</code></td><td>120</td></tr><tr><td>2</td><td><code data-demo="robin@example.com">[K-02]</code></td><td>90</td></tr><tr><td>3</td><td><code data-demo="alex@example.com">[K-01]</code></td><td>80</td></tr></tbody></table>
+<div class="caption" data-ru="В строках 1 и 3 один и тот же адрес. В копии вместо него стоит одна и та же метка [K-01].">The same address gets the same label, so purchases stay linked without exposing the email.</div>
+<div class="answer">
+<small data-ru="Пример запроса к ИИ">Example AI prompt</small>
+<p data-ru="Какие покупатели вернулись и сколько они потратили в сумме?">Which label had repeat orders, and how much did they total?</p>
+<small data-ru="Пример ответа">Sample answer</small>
+<strong data-ru="[K-01] · 2 заказа на сумму 200 $">[K-01] · 2 orders totaling $200</strong>
 </div>
+<div class="answer exposure" hidden>
+<small data-ru="Что увидит ИИ в оригинале">What the original reveals</small>
+<p data-ru="Вместе с суммами в чат попадёт адрес alex@example.com. Для расчёта хватит метки.">The address alex@example.com links two purchases to a specific inbox. A label is enough to calculate the total.</p>
+<strong data-ru="Проверьте копию перед отправкой">Review the copy before sharing</strong>
+</div></div>
 </section>
+<div class="guide" id="uses">
+<h2 data-ru="Что оставить в документе, а что скрыть">What to keep and what to hide</h2>
+<ol>
+<li><h3 data-ru="Анализ обращений с ИИ">Support tickets for AI</h3><p data-ru="Узнайте, почему клиенты просят возврат. Уберите имена, телефоны и номера заказов. Оставьте текст жалобы.">Find out why customers request refunds. Remove names, phone numbers and order IDs. Keep the complaint itself.</p><div class="snippet" data-ru="«Заказ [НОМЕР] пришёл на три дня позже. Хочу вернуть деньги».">“Order [ID] arrived three days late. I’d like a refund.”</div></li>
+<li><h3 data-ru="Отчёт для подрядчика">A report for an agency</h3><p data-ru="Передайте маркетологу результаты рекламы. Оставьте каналы, расходы и число заявок. Удалите контакты из выгрузки.">Share campaign performance with your agency. Keep channels, spend and lead counts. Remove contact details from the export.</p><div class="snippet" data-ru="Поиск · 24 000 ₽ · 120 заявок">Search · $2,400 · 120 leads</div></li>
+<li><h3 data-ru="Кейс для публикации">A public case study</h3><p data-ru="Покажите эффект редизайна. Замените название клиента категорией и уберите ссылки на внутренние отчёты.">Show the impact of a redesign. Replace the client name with a category and remove internal reporting links.</p><div class="snippet" data-ru="«После редизайна конверсия [КОМПАНИЯ] выросла с 2,1% до 3,4%».">“After the redesign, conversion at [COMPANY] rose from 2.1% to 3.4%.”</div></li>
+</ol>
+<div class="choice">
+<h3 data-ru="Понадобятся исходные значения?">Will you need the original values?</h3>
+<p data-ru="Для разовой отправки удалите лишние данные или замените их названиями категорий. Для повторного анализа выберите обратимые метки. Даже если строки Excel отсортируют, PrivacyBlur вернёт значения по сохранившимся меткам. Запись восстановления оставьте у себя.">For a one-off export, remove details or replace them with category names. For repeat analysis, use reversible labels. Even after sorting in Excel, PrivacyBlur can restore values from intact labels. Keep the recovery record private.</p>
+</div>
+</div>
+<h2 id="ideas" data-ru="Готовые запросы для ИИ">Prompts for your AI chat</h2><details open><summary><span data-ru="Продажи в Excel">Excel sales reports</span></summary><p data-ru="Выберите столбец с почтой и назначьте одинаковым адресам одну метку. Оставьте суммы заказов.">Use the same label for each occurrence of an email. Keep order amounts.</p><div class="prompt"><blockquote data-ru="Сгруппируй заказы по метке. Для каждой метки укажи число заказов и общую сумму. Отдельно выдели повторные покупки.">Group orders by label. Show the order count and total for each label. Highlight repeat purchases.</blockquote><button class="copy" aria-live="polite" data-ru="Скопировать запрос">Copy prompt</button></div></details>
+<details><summary><span data-ru="Обращения в поддержку">Support tickets</span></summary><p data-ru="Уберите подписи, телефоны и номера заказов из текстовой выгрузки. Оставьте описание проблемы.">Remove signatures, phone numbers and order IDs from your export. Keep the descriptions of each issue.</p><div class="prompt"><blockquote data-ru="Раздели обращения по причинам. Назови три самые частые проблемы и предложи по одному улучшению для каждой.">Group tickets by cause. Identify the three most common issues and suggest one improvement for each.</blockquote><button class="copy" aria-live="polite" data-ru="Скопировать запрос">Copy prompt</button></div></details>
+<details><summary><span data-ru="Заметки со встречи">Meeting notes</span></summary><p data-ru="Замените имена участников метками, уберите внутренние ссылки и названия клиентов. Оставьте решения и сроки.">Replace names with labels and remove internal links and client names. Keep decisions and deadlines.</p><div class="prompt"><blockquote data-ru="Составь список задач со сроками. Сохрани метки исполнителей без изменений. Если срок или исполнитель не указан, оставь поле пустым.">List action items and deadlines. Keep each assignee label exactly as written. Leave missing deadlines or assignees blank.</blockquote><button class="copy" aria-live="polite" data-ru="Скопировать запрос">Copy prompt</button></div></details>
+<aside><h2 data-ru="Перед отправкой откройте копию">Open the copy before sharing</h2><p data-ru="Проверьте, что приложили нужный файл. Просмотрите скрытые листы, комментарии, имя файла и текст запроса. Автопоиск может пропустить детали, а по сочетанию города, должности и даты иногда можно узнать человека.">Check the attachment, hidden sheets, comments, filename and prompt. Automatic detection can miss details. A city, job title and date together may still identify someone.</p><p data-ru="Передавайте только те сведения, которыми вам разрешено делиться. Ключи и резервные копии храните отдельно.">Share only information you’re allowed to disclose. Keep keys and backups separate.</p></aside>
 <h2 id="downloads" data-ru="Скачать приложение">Desktop downloads</h2>
 <div class="cards">
 <article id="mac">

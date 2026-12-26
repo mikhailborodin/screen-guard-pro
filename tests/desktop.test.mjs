@@ -38,3 +38,35 @@ test("a Mac release needs a feed and checksums but no Windows link",()=>{
     assert.equal(run({...release,assets:assets.filter(a=>a!==missing)})["#mac a"]?.href,undefined);
   }
 });
+
+test("AI preview keeps the repeated label and copies only the localized prompt", async()=>{
+  const cells = ["alex", "robin", "alex"].map((name,i)=>({
+    dataset:{demo:name+"@example.com"}, textContent:i===1?"[K-02]":"[K-01]"
+  }));
+  const prompt = {dataset:{ru:"Сгруппируй заказы"},textContent:"Group orders"};
+  const copy = {dataset:{ru:"Скопировать запрос"},textContent:"Copy prompt",previousElementSibling:prompt};
+  const elements = {};
+  let pressed="true", copied;
+  function element(name) {
+    return elements[name] ??= {dataset:{},getAttribute:()=>pressed,
+      setAttribute:(_,v)=>{pressed=v;},classList:{toggle(){}}};
+  }
+  runInNewContext(script,{document:{documentElement:{}, querySelector:element,
+    querySelectorAll:s=>({"[data-demo]":cells,"[data-ru]":[prompt,copy],".copy":[copy]})[s]??[]},
+    navigator:{language:"ru",clipboard:{writeText:text=>{copied=text;}}},
+    setTimeout(){},clearTimeout(){},AbortSignal,fetch:()=>new Promise(()=>{})});
+  const toggle=element("#toggle");
+  assert.equal(element("#view").textContent,"Копия для ИИ");
+  toggle.onclick({target:toggle});
+  assert.equal(cells[0].textContent,"alex@example.com");
+  assert.equal(element(".answer").hidden,true);
+  await copy.onclick();
+  assert.equal(copied,"Сгруппируй заказы");
+  element("#lang").onclick();
+  assert.equal(element("#view").textContent,"Original");
+  toggle.onclick({target:toggle});
+  assert.deepEqual(cells.map(c=>c.textContent),["[K-01]","[K-02]","[K-01]"]);
+  assert.equal(element(".answer").hidden,false);
+  await copy.onclick();
+  assert.equal(copied,"Group orders");
+});

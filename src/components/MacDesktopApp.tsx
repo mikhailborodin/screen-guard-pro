@@ -47,9 +47,8 @@ export const MacDesktopApp = () => {
                 <span className="text-gradient"> desktop blur overlays</span>
               </h2>
               <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                Screen Privacy Blur for macOS brings the same local-first workflow to your desktop. Add
-                adjustable Overlay Blur regions over apps, documents, dashboards, or meeting windows before
-                sharing your screen.
+                Before sharing a file with AI, replace private details with labels and review the copy on your Mac.
+                For screen sharing, place adjustable Overlay Blur regions over sensitive areas.
               </p>
             </div>
 
@@ -77,7 +76,7 @@ export const MacDesktopApp = () => {
                 </a>
               </Button>
               <p className="text-sm text-muted-foreground">
-                <a href="/desktop/" className="underline">PrivacyBlur Desktop for Mac</a>
+                <a href="/desktop/" className="underline">See how to prepare files for AI</a>
               </p>
             </div>
           </div>
