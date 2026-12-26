@@ -70,3 +70,12 @@ test("AI preview keeps the repeated label and copies only the localized prompt",
   await copy.onclick();
   assert.equal(copied,"Group orders");
 });
+
+test("static home pages link to the desktop guide and keep the Mac download",async()=>{
+  const {macDesktopHtml}=await import("../src/data/marketing.mjs");
+  for (const locale of ["en","ru"]) {
+    const section=macDesktopHtml(locale);
+    assert.match(section,/href="\/desktop\/"/);
+    assert.match(section,/href="\/downloads\/ScreenPrivacyBlurMac.dmg"/);
+  }
+});

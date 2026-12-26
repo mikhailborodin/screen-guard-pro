@@ -92,7 +92,7 @@ export const stepsHtml = (locale = 'en') => {
 
 export const macDesktopHtml = (locale = 'en') => {
   const m = getCopy(locale).macDesktop;
-  return `<section class="m-section m-wrap" id="mac-desktop"><div class="m-card"><span class="m-kicker">${escapeHtml(m.kicker)}</span><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(m.description)}</p><div class="m-grid m-three">${m.cards.map(([title, desc]) => `<article class="m-card"><div class="m-card-title">${escapeHtml(title)}</div><p>${escapeHtml(desc)}</p></article>`).join('')}</div><div class="m-actions"><a class="m-button" href="/downloads/ScreenPrivacyBlurMac.dmg" data-install="macos" data-placement="mac_section" download>${escapeHtml(m.downloadCta)}</a><span class="m-note">${escapeHtml(m.note)}</span></div></div></section>`;
+  return `<section class="m-section m-wrap" id="mac-desktop"><div class="m-card"><span class="m-kicker">${escapeHtml(m.kicker)}</span><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(m.description)}</p><div class="m-grid m-three">${m.cards.map(([title, desc]) => `<article class="m-card"><div class="m-card-title">${escapeHtml(title)}</div><p>${escapeHtml(desc)}</p></article>`).join('')}</div><div class="m-actions"><a class="m-button" href="/downloads/ScreenPrivacyBlurMac.dmg" data-install="macos" data-placement="mac_section" download>${escapeHtml(m.downloadCta)}</a><a class="m-button m-secondary" href="/desktop/">PrivacyBlur Desktop ↗</a><span class="m-note">${escapeHtml(m.note)}</span></div></div></section>`;
 };
 
 export const finalCtaHtml = (path = '/', locale = localeFromPath(path)) => {
