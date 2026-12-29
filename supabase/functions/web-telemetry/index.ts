@@ -85,9 +85,26 @@ function sanitizeFirstTouch(raw: unknown) {
   };
 }
 
+// Dicto uses a per-tab ID. Never forward arbitrary payloads, URL parameters,
+// typed text or first-party PrivacyBlur identifiers from partner sites.
+const dictoEvents = new Map<string, Record<string, readonly unknown[]>>([
+  ["$pageview", {}],
+  ["dicto_demo_started", { demo_mode: ["dictation", "meeting"] }],
+  ["dicto_install_opened", {}],
+  ["dicto_download_clicked", {
+    placement: ["header", "hero", "race", "footer"],
+    race: ["idle", "ready", "running", "done"],
+  }],
+  ["dicto_race_ready", { challenge: [true, false] }],
+  ["dicto_race_started", { challenge: [true, false] }],
+  ["dicto_race_finished", { challenge: [true, false], winner: ["keyboard", "voice", "draw"] }],
+  ["dicto_challenge_clicked", {}],
+  ["dicto_challenge_opened", {}],
+]);
+
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") || "";
-  // Partner origins can only report their own conversion, never a first-party event.
+  // Partner origins cannot send first-party events.
   const partner = origin === "https://calendlab.com"
     ? { product: "calendlab", event: "cross_promo_registered" }
     : origin === "https://dicto.me"
@@ -136,6 +153,21 @@ Deno.serve(async (request) => {
   }
 
   const event = typeof payload.event === "string" ? payload.event : "";
+  if (partner?.product === "dicto" && event !== partner.event) {
+    const schema = dictoEvents.get(event);
+    const { tab_id, ...fields } = payload;
+    delete fields.event;
+    if (!schema || typeof tab_id !== "string" || !uuidRe.test(tab_id) ||
+        Object.keys(fields).length !== Object.keys(schema).length ||
+        !Object.entries(schema).every(([key, values]) => values.includes(fields[key]))) {
+      return reply(400, { error: "Invalid Dicto event." });
+    }
+    return capture([{ event, properties: {
+      ...fields, distinct_id: "dicto:" + tab_id, product: "dicto",
+      "$current_url": "https://dicto.me/", "$host": "dicto.me", "$pathname": "/",
+      "$process_person_profile": false, "$ip": null, "$geoip_disable": true,
+    } }]);
+  }
   if (partner) {
     const { click_id, placement } = payload;
     if (event !== partner.event || typeof click_id !== "string" || !uuidRe.test(click_id) ||
