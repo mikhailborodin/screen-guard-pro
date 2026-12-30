@@ -155,7 +155,12 @@ Deno.serve(async (request) => {
   const event = typeof payload.event === "string" ? payload.event : "";
   if (partner?.product === "dicto" && event !== partner.event) {
     const schema = dictoEvents.get(event);
-    const { tab_id, ...fields } = payload;
+    const { tab_id, dicto_source, ...fields } = payload;
+    if (dicto_source !== undefined && (typeof dicto_source !== "string" ||
+        !["djangolabs", "calendlab_ru", "calendlab_com", "privacyblur",
+          "privacyblur_welcome", "privacyblur_uninstall", "other", "unknown"].includes(dicto_source))) {
+      return reply(400, { error: "Invalid Dicto source." });
+    }
     delete fields.event;
     if (!schema || typeof tab_id !== "string" || !uuidRe.test(tab_id) ||
         Object.keys(fields).length !== Object.keys(schema).length ||
@@ -163,7 +168,7 @@ Deno.serve(async (request) => {
       return reply(400, { error: "Invalid Dicto event." });
     }
     return capture([{ event, properties: {
-      ...fields, distinct_id: "dicto:" + tab_id, product: "dicto",
+      ...fields, ...(dicto_source ? { dicto_source } : {}), distinct_id: "dicto:" + tab_id, product: "dicto",
       "$current_url": "https://dicto.me/", "$host": "dicto.me", "$pathname": "/",
       "$process_person_profile": false, "$ip": null, "$geoip_disable": true,
     } }]);
