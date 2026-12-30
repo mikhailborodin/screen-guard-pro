@@ -84,3 +84,20 @@ fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
 }).then(response => response.ok ? response.json() : null)
   .then(data => { if (data) showRelease(data); })
   .catch(() => {}); // Keep the existing Mac download when the channel is offline.
+
+// Keep the actual download independent of analytics and the GitHub release lookup.
+let lastDownload = -Infinity;
+$("#mac a").onclick = () => {
+  try {
+    if (location.hostname !== "privacyblur.co" || performance.now() - lastDownload < 300) return;
+    lastDownload = performance.now();
+    fetch("https://rqwssmxjpphxngrncjfb.supabase.co/functions/v1/web-telemetry", {
+      method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        event: "install_cta_clicked", target: "macos", placement: "desktop_download",
+        visitor_id: crypto.randomUUID(), path: "/desktop/", locale: ru ? "ru" : "en"
+      })
+    }).catch(() => {});
+  } catch { /* Unsupported browser or blocked network. */ }
+};
