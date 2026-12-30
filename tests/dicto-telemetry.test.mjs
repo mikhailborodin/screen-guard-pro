@@ -30,11 +30,20 @@ test("Dicto sends only known landing events and bounded properties", async () =>
       $process_person_profile: false, $ip: null, $geoip_disable: true,
     } });
   }
+  for (const dicto_source of ["djangolabs", "calendlab_ru", "calendlab_com", "privacyblur",
+    "privacyblur_welcome", "privacyblur_uninstall", "other", "unknown"]) {
+    assert.equal((await send("$pageview", { dicto_source })).status, 200);
+    assert.equal(captured.at(-1).properties.dicto_source, dicto_source);
+  }
+  const beforeInvalid = captured.length;
   for (const args of [
+    ["$pageview", { dicto_source: "https://example.com/private" }],
+    ["$pageview", { dicto_source: ["privacyblur"] }],
+    ["$pageview", { dicto_source: null }],
     ["$pageview", { tab_id: "invalid" }], ["$pageview", { text: "sensitive" }],
     ["dicto_race_finished", { winner: "voice" }], ["dicto_race_started", { challenge: "true" }],
     ["dicto_demo_started", { demo_mode: "unknown" }], ["site_landing_viewed"],
     ["$pageview", {}, "https://calendlab.com"], ["$pageview", {}, "https://privacyblur.co"],
   ]) assert.equal((await send(...args)).status, 400);
-  assert.equal(captured.length, Object.keys(events).length);
+  assert.equal(captured.length, beforeInvalid);
 });
